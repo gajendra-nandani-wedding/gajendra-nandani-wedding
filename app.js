@@ -262,6 +262,15 @@
 
     function draw() {
       listEl.replaceChildren();
+      if (wishes.length === 0) {
+        const empty = document.createElement("article");
+        empty.className = "wish-item";
+        const p = document.createElement("p");
+        p.textContent = `Be the first to send your blessings to ${cfg.coupleNames}!`;
+        empty.appendChild(p);
+        listEl.appendChild(empty);
+        return;
+      }
       wishes.forEach((w) => {
         const item = document.createElement("article");
         item.className = "wish-item";

@@ -144,16 +144,5 @@ window.WEDDING_CONFIG = {
   // 7. DEFAULT GUESTBOOK WISHES
   // Note: Static sites save new wishes in each visitor's browser unless connected
   // to a free backend (see README.md for easy Google Form / Formspree setup).
-  initialWishes: [
-    {
-      name: "Rohan & Ananya (London)",
-      message: "Wishing you both a lifetime of love, laughter, and endless adventures! Watching live with chai in hand.",
-      time: "Today",
-    },
-    {
-      name: "David & Sarah (New York)",
-      message: "So happy we can tune in from across the ocean. Congratulations to the two of you!",
-      time: "Today",
-    },
-  ],
+  initialWishes: [],
 };
