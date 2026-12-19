@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Prevent search engines from indexing your private wedding stream blog -->
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Wedding Live Stream Blog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- OPTIONAL GUEST PASSCODE GATE -->
+  <div id="access-gate" class="gate-overlay hidden">
+    <div class="gate-card">
+      <div class="gate-kicker">With Divine Blessings • A Sacred Union of Love</div>
+      <h1 id="gate-couple-names">Wedding Live</h1>
+      <p id="gate-hint" class="gate-hint">Enter the invite code to join the live stream.</p>
+      <form id="gate-form" class="gate-form" autocomplete="off">
+        <input
+          id="gate-input"
+          type="password"
+          placeholder="Enter invite code"
+          aria-label="Invite access code"
+          required
+        />
+        <button type="submit" class="btn btn-primary">Enter Wedding Blog</button>
+        <p id="gate-error" class="gate-error" role="alert"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- MAIN WEDDING BLOG (Hidden & player unmounted until unlocked) -->
+  <div id="app-root" class="hidden">
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="#top" id="nav-brand" class="brand">Wedding Live</a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#live-stage">Live Stream</a>
+          <a href="#guestbook">Wishes</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO & COUNTDOWN -->
+      <section class="hero">
+        <div class="container">
+          <span class="eyebrow">Live Worldwide Telecast</span>
+          <h1 id="hero-names"></h1>
+          <p id="hero-tagline" class="hero-tagline"></p>
+          <p id="hero-meta" class="hero-meta"></p>
+          <div id="countdown" class="countdown" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- DEDICATED LIVE STREAM STAGE -->
+      <section id="live-stage" class="section">
+        <div class="container">
+          <div class="stage-card">
+            <div class="stage-top">
+              <div id="status-pill" class="status-pill">
+                <span class="pulse-dot"></span>
+                <span id="status-label">Preparing Stream</span>
+              </div>
+              <div id="channel-tabs" class="channel-tabs" role="tablist"></div>
+            </div>
+
+            <div id="stream-layout" class="stream-layout">
+              <div id="player-shell" class="player-shell"></div>
+              <div id="chat-shell" class="chat-shell hidden"></div>
+            </div>
+
+            <div class="stage-footer">
+              <span id="stream-note"></span>
+              <button id="reload-stream-btn" type="button" class="text-btn">
+                ↻ Refresh Video Player
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GUESTBOOK / WISHES -->
+      <section id="guestbook" class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2>Send Your Blessings</h2>
+              <p class="section-subtitle">
+                Leave a warm note from wherever you are watching in the world.
+              </p>
+            </div>
+          </div>
+          <div class="guestbook-layout">
+            <form id="wish-form" class="card wish-form">
+              <input
+                id="wish-name"
+                type="text"
+                placeholder="Your name & city"
+                required
+                maxlength="80"
+              />
+              <textarea
+                id="wish-message"
+                placeholder="Write your wedding wishes..."
+                required
+                maxlength="500"
+              ></textarea>
+              <button type="submit" class="btn btn-primary">Post Blessing</button>
+            </form>
+            <div id="wishes-list" class="wishes-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p id="footer-text"></p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
